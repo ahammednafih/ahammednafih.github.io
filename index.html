@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahammed Nafih B K · Senior Software Engineer</title>
+<meta name="description" content="Senior software engineer working with Ruby on Rails, Hotwire and React.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF1F4;
+    --surface: #F7F9FB;
+    --ink: #1B2330;
+    --muted: #5C6776;
+    --rule: #CDD4DC;
+    --primary: #D99A00;
+    --primary-soft: #F2D58A;
+    --secondary: #2E7A74;
+    --secondary-soft: #A9D3CE;
+    --earlier: #B8C1CB;
+    --link: #1F5FA8;
+    --sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --serif: "Literata", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #151B23;
+      --surface: #1C242E;
+      --ink: #E4E8ED;
+      --muted: #97A2B0;
+      --rule: #2E3946;
+      --primary: #F0B323;
+      --primary-soft: #6B5310;
+      --secondary: #5FB7AE;
+      --secondary-soft: #24524E;
+      --earlier: #3A4553;
+      --link: #8DB8EA;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--serif);
+  }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  .measure { max-width: 42rem; }
+
+  header.intro { padding: 4.5rem 0 2rem; }
+  h1 {
+    font: 800 clamp(2.4rem, 6vw, 4.25rem)/1.02 var(--sans);
+    letter-spacing: -0.03em;
+    margin: 0 0 1.1rem;
+  }
+  .lede { font-size: 1.25rem; line-height: 1.5; margin: 0 0 1.25rem; max-width: 36rem; }
+  .contact { font: 500 0.95rem/1.6 var(--sans); display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+  .contact .status { color: var(--muted); }
+
+  .rota { padding: 1.5rem 0 3rem; }
+  .rota-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+  .rota-head h2 { font: 700 1.05rem/1.3 var(--sans); margin: 0; }
+  .legend { display: flex; gap: 1.2rem; font: 500 0.85rem/1 var(--sans); color: var(--muted); margin: 0; padding: 0; list-style: none; }
+  .legend span { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; margin-right: 0.4rem; vertical-align: -0.1rem; }
+  .chart {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.1rem 1.1rem 0.6rem;
+    overflow-x: auto;
+  }
+  .grid { position: relative; min-width: 44rem; }
+  .lane { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; height: 3.4rem; }
+  .lane-name { font: 600 0.85rem/1.2 var(--sans); color: var(--muted); }
+  .track { position: relative; height: 2.3rem; }
+  .ticks { display: grid; grid-template-columns: 6.5rem 1fr; }
+  .ticks-inner { position: relative; height: 1.6rem; border-top: 1px solid var(--rule); }
+  .tick { position: absolute; top: 0.35rem; transform: translateX(-50%); font: 500 0.75rem/1 var(--sans); color: var(--muted); }
+  .gridline { position: absolute; top: 0; bottom: 1.6rem; width: 1px; background: var(--rule); opacity: 0.6; }
+  .now { position: absolute; top: -0.3rem; bottom: 1.6rem; width: 2px; background: var(--ink); }
+  .now::after { content: "now"; position: absolute; top: -1.05rem; left: 50%; transform: translateX(-50%); font: 600 0.7rem/1 var(--sans); color: var(--ink); }
+
+  .shift {
+    position: absolute; top: 0; height: 100%;
+    border: 0; border-radius: 4px; padding: 0 0.5rem;
+    font: 600 0.8rem/2.3rem var(--sans);
+    color: var(--ink); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    cursor: pointer; z-index: 1;
+    transform-origin: left center;
+  }
+  .shift.primary { background: var(--primary); color: #1B1400; }
+  .shift.primary.client { background: var(--primary-soft); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--primary); }
+  .shift.secondary { background: var(--secondary); color: #fff; }
+  .shift.earlier { background: var(--earlier); color: var(--ink); }
+  .shift:hover { filter: brightness(1.06); }
+  .shift[aria-current="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .shift { animation: draw 0.9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+    @keyframes draw { from { transform: scaleX(0); opacity: 0.2; } to { transform: scaleX(1); opacity: 1; } }
+  }
+  .rota-note { font-size: 0.9rem; color: var(--muted); margin: 0.75rem 0 0; }
+
+  main section { padding: 2.75rem 0; border-top: 1px solid var(--rule); }
+  main section > .wrap { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem 3rem; }
+  h2.section { font: 700 1.35rem/1.25 var(--sans); letter-spacing: -0.01em; margin: 0; }
+
+  .job { margin: 0 0 2.4rem; scroll-margin-top: 1.5rem; }
+  .job:last-child { margin-bottom: 0; }
+  .job h3 { font: 700 1.3rem/1.25 var(--sans); margin: 0; letter-spacing: -0.01em; }
+  .job .role { font: 500 1rem/1.45 var(--sans); margin: 0.2rem 0 0; }
+  .job .when { color: var(--muted); }
+  .job .what { margin: 0.6rem 0 0; }
+  .job .stack { font: 500 0.85rem/1.5 var(--sans); color: var(--muted); margin: 0.5rem 0 0; }
+  .job ul { margin: 0.7rem 0 0; padding-left: 1.15rem; }
+  .job li { margin: 0.2rem 0; }
+  .job li::marker { color: var(--primary); }
+  .job.side li::marker { color: var(--secondary); }
+  .clients { margin-top: 1.4rem; padding-left: 1.2rem; border-left: 3px solid var(--primary-soft); }
+  .clients .job { margin-bottom: 1.8rem; }
+  .clients h4 { font: 700 1.1rem/1.3 var(--sans); margin: 0; }
+  .earlier-line { margin: 0; }
+
+  dl.skills { margin: 0; display: grid; grid-template-columns: 7rem 1fr; gap: 0.5rem 1.25rem; }
+  dl.skills dt { font: 600 0.95rem/1.65 var(--sans); }
+  dl.skills dd { margin: 0; }
+
+  footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font: 500 0.9rem/1.5 var(--sans); }
+
+  @media (max-width: 760px) {
+    header.intro { padding-top: 3rem; }
+    main section > .wrap { grid-template-columns: 1fr; gap: 1rem; }
+    dl.skills { grid-template-columns: 1fr; gap: 0 0; }
+    dl.skills dd { margin-bottom: 0.6rem; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 10.5pt; }
+    .rota, footer { display: none; }
+    header.intro { padding: 0 0 1rem; }
+    main section { padding: 1rem 0; break-inside: avoid-page; }
+    a { color: #000; }
+  }
+</style>
+</head>
+<body>
+<header class="intro">
+  <div class="wrap">
+    <h1>Ahammed Nafih B K</h1>
+    <p class="lede">Senior software engineer with over 6 years of experience building web applications with Ruby on Rails, Hotwire and React.js.</p>
+    <ul class="contact">
+      <li><a href="mailto:ahammednafihbk@gmail.com">ahammednafihbk@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/ahammednafihbk/">LinkedIn</a></li>
+      <li><a href="https://github.com/ahammednafih">GitHub</a></li>
+      <li class="status">India, remote</li>
+    </ul>
+  </div>
+</header>
+
+<div class="rota">
+  <div class="wrap">
+    <div class="rota-head">
+      <h2>Rotation history</h2>
+      <ul class="legend" aria-hidden="true">
+        <li><span style="background:var(--primary)"></span>Primary</li>
+        <li><span style="background:var(--secondary)"></span>Secondary</li>
+      </ul>
+    </div>
+    <div class="chart">
+      <div class="grid" id="grid" role="group" aria-label="Career timeline, 2017 to now. Select a block to jump to it.">
+        <div class="lane"><div class="lane-name">Primary</div><div class="track" id="lane-primary"></div></div>
+        <div class="lane"><div class="lane-name">Secondary</div><div class="track" id="lane-secondary"></div></div>
+        <div class="ticks"><div></div><div class="ticks-inner" id="ticks"></div></div>
+      </div>
+    </div>
+    <p class="rota-note">Primary is the day job. Secondary is freelance and side work done after hours.</p>
+  </div>
+</div>
+
+<main>
+  <section aria-labelledby="exp">
+    <div class="wrap">
+      <h2 class="section" id="exp">Work</h2>
+      <div class="measure">
+        <article class="job" id="bigbinary">
+          <h3>BigBinary</h3>
+          <p class="role">Software Engineer <span class="when">· Dec 2021 – Present</span></p>
+          <p class="what">Rails consultancy, placed full time with US clients.</p>
+
+          <div class="clients">
+            <article class="job" id="rootly">
+              <h4>Client: Rootly</h4>
+              <p class="role">Senior Software Engineer <span class="when">· Nov 2023 – Present</span></p>
+              <p class="what">On-call and incident management platform.</p>
+              <p class="stack">Ruby on Rails, PostgreSQL, Hotwire, Sidekiq, AWS Lambda, DynamoDB</p>
+              <ul>
+                <li>Built the on-call shift calculator and schedule calendar</li>
+                <li>Built the alert routing rules engine with JSONPath conditions, alert urgency and escalation paths</li>
+                <li>Added calling trees to live call routing so callers reach specific paging targets based on their input, across TwiML, the notification service and UI</li>
+                <li>Wrote a bidirectional Markdown to Slack Block Kit converter (kramdown) for the incident summary editor</li>
+                <li>Built tiered rate limiting for incoming alert webhooks with per-endpoint and overall limits</li>
+                <li>Published CDC events to keep the Lambda/DynamoDB notification service in sync, and cut the sync cross-checker's run time by fetching only required DynamoDB attributes</li>
+                <li>Fixed and extended the PagerDuty importer for large enterprise migrations of schedules, escalations and alert rules</li>
+                <li>On the reliability initiative and production on-call: built Datadog dashboards, traced incidents through Datadog spans and Sentry, added N+1 detection with Prosopite, wrote RCAs</li>
+              </ul>
+            </article>
+
+            <article class="job" id="icapital">
+              <h4>Client: iCapital</h4>
+              <p class="role"><span class="when">May 2022 – Aug 2023</span></p>
+              <p class="what">Fintech platform for alternative investments.</p>
+              <p class="stack">React.js, Ruby on Rails, MUI, Redux, Jest, S3, Snowflake</p>
+              <ul>
+                <li>Built the UI and backend system for the report generator module</li>
+                <li>Built scheduled report delivery over email and SFTP</li>
+                <li>Implemented support for querying Snowflake via API</li>
+                <li>Added PGP encryption for report files</li>
+                <li>Migrated class components to functional components</li>
+              </ul>
+            </article>
+          </div>
+        </article>
+
+        <article class="job" id="foradian">
+          <h3>Foradian Technologies</h3>
+          <p class="role">Software Engineer <span class="when">· Jul 2020 – Dec 2021</span></p>
+          <p class="what">Fedena, an online school management system.</p>
+          <p class="stack">Ruby, Ruby on Rails, JavaScript, jQuery, MariaDB, S3, MinIO, Memcached</p>
+          <ul>
+            <li>Integrated Paybooks API with Fedena</li>
+            <li>Upgraded Ruby from 1.8.7 to 2.5 with Rails LTS</li>
+            <li>Designed and developed Gradebook GPA and Transcripts</li>
+            <li>Revamped Assignment, Finance, and Online Exam modules</li>
+          </ul>
+        </article>
+
+        <article class="job" id="earlier">
+          <h3>Earlier</h3>
+          <p class="earlier-line">Freelance Developer, Android, PHP and Rails (Jul 2018 – Jul 2020). Android Developer at TomTon Technologies (Jun 2017 – Jul 2018).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="side">
+    <div class="wrap">
+      <h2 class="section" id="side">Freelance and side projects</h2>
+      <div class="measure">
+        <article class="job side" id="kanam">
+          <h3>Kanam Labs</h3>
+          <p class="role">Side venture <span class="when">· Feb 2026 – Present</span></p>
+          <ul>
+            <li>Built and launched <a href="https://sentinelar.app">SentinelAR</a>, an AI agent that follows up on overdue invoices for B2B finance teams (Rails, Claude API, Stripe)</li>
+            <li>Built <a href="https://heedwise.app">Heedwise Money</a>, a budget tracker for web, iOS and Android, available on Google Play (Rails API, Next.js, SwiftUI, Jetpack Compose)</li>
+            <li>Built <a href="https://github.com/ahammednafih/platen">Platen</a>, an open source app to scan and print on network printers without the vendor's app (Rust, Tauri)</li>
+          </ul>
+        </article>
+
+        <article class="job side" id="ticmint">
+          <h3>Ticmint</h3>
+          <p class="role">Lead Software Engineer, freelance and part-time <span class="when">· May 2023 – Oct 2023</span></p>
+          <p class="stack">Next.js, TailwindCSS, Zustand, React Query</p>
+          <ul>
+            <li>Designed the frontend architecture and built the MVP for an NFT marketplace and ticketing platform using Next.js</li>
+            <li>Built Google Maps integration, SSO and image uploads using AWS SDK</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills">
+    <div class="wrap">
+      <h2 class="section" id="skills">Skills</h2>
+      <dl class="skills measure">
+        <dt>Backend</dt><dd>Ruby, Ruby on Rails, REST APIs, Sidekiq, AWS (Lambda, S3), Twilio, Slack API</dd>
+        <dt>Frontend</dt><dd>JavaScript, Hotwire (Turbo, Stimulus), ViewComponent, React.js, Next.js, Redux, TailwindCSS</dd>
+        <dt>Databases</dt><dd>PostgreSQL, MySQL, Redis, DynamoDB</dd>
+        <dt>Testing</dt><dd>RSpec, Jest</dd>
+        <dt>Tools</dt><dd>Git, Docker, Datadog, Sentry, CI/CD</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="edu">
+    <div class="wrap">
+      <h2 class="section" id="edu">Education</h2>
+      <div class="measure">
+        <p style="margin:0"><strong style="font-family:var(--sans)">LBS College of Engineering, Kasaragod</strong> <span style="color:var(--muted)">· 2013 – 2017</span><br>B.Tech coursework in Computer Science Engineering</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Reach me at <a href="mailto:ahammednafihbk@gmail.com">ahammednafihbk@gmail.com</a>.</div>
+</footer>
+
+<script>
+  const START = 2017 + 5 / 12;
+  const NOW = new Date().getFullYear() + new Date().getMonth() / 12;
+  const span = NOW - START;
+  const pct = (y) => ((y - START) / span) * 100;
+  const ym = (y, m) => y + (m - 1) / 12;
+
+  const shifts = [
+    { lane: "primary", kind: "earlier", label: "TomTon", from: ym(2017, 6), to: ym(2018, 7), target: "earlier", title: "Android Developer, TomTon Technologies, Jun 2017 to Jul 2018" },
+    { lane: "primary", kind: "earlier", label: "Freelance", from: ym(2018, 7), to: ym(2020, 7), target: "earlier", title: "Freelance developer, Jul 2018 to Jul 2020" },
+    { lane: "primary", kind: "", label: "Foradian", from: ym(2020, 7), to: ym(2021, 12), target: "foradian", title: "Software Engineer, Foradian Technologies, Jul 2020 to Dec 2021" },
+    { lane: "primary", kind: "", label: "BB", from: ym(2021, 12), to: ym(2022, 5), target: "bigbinary", title: "Software Engineer, BigBinary, from Dec 2021" },
+    { lane: "primary", kind: "client", label: "iCapital", from: ym(2022, 5), to: ym(2023, 8), target: "icapital", title: "BigBinary client iCapital, May 2022 to Aug 2023" },
+    { lane: "primary", kind: "", label: "", from: ym(2023, 8), to: ym(2023, 11), target: "bigbinary", title: "BigBinary internal products, Aug to Nov 2023" },
+    { lane: "primary", kind: "client", label: "Rootly", from: ym(2023, 11), to: NOW, target: "rootly", title: "BigBinary client Rootly, Senior Software Engineer, Nov 2023 to now" },
+    { lane: "secondary", kind: "", label: "Ticmint", from: ym(2023, 5), to: ym(2023, 10), target: "ticmint", title: "Ticmint, freelance and part-time, May to Oct 2023" },
+    { lane: "secondary", kind: "", label: "Kanam", from: ym(2026, 2), to: NOW, target: "kanam", title: "Kanam Labs side venture, Feb 2026 to now" },
+  ];
+
+  const grid = document.getElementById("grid");
+  const ticks = document.getElementById("ticks");
+
+  shifts.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `shift ${s.lane} ${s.kind}`.trim();
+    b.style.left = pct(s.from) + "%";
+    b.style.width = `calc(${pct(s.to) - pct(s.from)}% - 3px)`;
+    b.style.setProperty("--d", (i * 0.08) + "s");
+    b.textContent = s.label;
+    requestAnimationFrame(() => { if (b.scrollWidth > b.clientWidth + 1) b.textContent = ""; });
+    b.title = s.title;
+    b.setAttribute("aria-label", s.title);
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".shift").forEach((x) => x.removeAttribute("aria-current"));
+      b.setAttribute("aria-current", "true");
+      const el = document.getElementById(s.target);
+      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+    document.getElementById("lane-" + s.lane).appendChild(b);
+  });
+
+  for (let y = 2018; y <= Math.floor(NOW); y++) {
+    const t = document.createElement("span");
+    t.className = "tick";
+    t.style.left = pct(y) + "%";
+    t.textContent = y;
+    ticks.appendChild(t);
+  }
+
+  function placeLines() {
+    grid.querySelectorAll(".gridline, .now").forEach((n) => n.remove());
+    const track = document.getElementById("lane-primary");
+    const x0 = track.offsetLeft, w = track.offsetWidth;
+    for (let y = 2018; y <= Math.floor(NOW); y++) {
+      const l = document.createElement("div");
+      l.className = "gridline";
+      l.style.left = (x0 + (pct(y) / 100) * w) + "px";
+      grid.appendChild(l);
+    }
+    const n = document.createElement("div");
+    n.className = "now";
+    n.style.left = (x0 + w - 1) + "px";
+    grid.appendChild(n);
+  }
+  placeLines();
+  addEventListener("resize", placeLines);
+</script>
+</body>
+</html>
