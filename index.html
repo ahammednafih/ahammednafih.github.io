@@ -155,7 +155,8 @@
       <li><a href="mailto:ahammednafihbk@gmail.com">ahammednafihbk@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/ahammednafihbk/">LinkedIn</a></li>
       <li><a href="https://github.com/ahammednafih">GitHub</a></li>
-      <li class="status">India, remote</li>
+      <li><a href="resume.pdf">Resume (PDF)</a></li>
+      <li class="status">India (IST), remote, 5 years on US hours</li>
     </ul>
   </div>
 </header>
@@ -188,7 +189,7 @@
         <article class="job" id="bigbinary">
           <h3>BigBinary</h3>
           <p class="role">Software Engineer <span class="when">· Dec 2021 – Present</span></p>
-          <p class="what">Rails consultancy, placed full time with US clients.</p>
+          <p class="what">Rails consultancy, placed full-time with US clients.</p>
 
           <div class="clients">
             <article class="job" id="rootly">
@@ -342,6 +343,7 @@
   });
 
   for (let y = 2018; y <= Math.floor(NOW); y++) {
+    if (pct(y) > 97) continue;
     const t = document.createElement("span");
     t.className = "tick";
     t.style.left = pct(y) + "%";
